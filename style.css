@@ -1,7 +1,7 @@
 :root {
     --tg-bg: #0f172a;
     --tg-glass: rgba(30, 41, 59, 0.65);
-    --tg-glass-strong: rgba(15, 23, 42, 0.92);
+    --tg-glass-strong: rgba(15, 23, 42, 0.94);
     --tg-border: rgba(56, 189, 248, 0.28);
     --tg-blue: #2AABEE;
     --tg-cyan: #00f2fe;
@@ -19,7 +19,7 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-html {
+html, body {
     scroll-behavior: smooth;
     max-width: 100%;
     overflow-x: hidden;
@@ -33,8 +33,6 @@ body {
     background-attachment: fixed;
     color: var(--text-white);
     line-height: 1.7;
-    max-width: 100%;
-    overflow-x: hidden;
 }
 
 img { max-width: 100%; display: block; }
@@ -51,8 +49,8 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
 .top-bar {
     background: linear-gradient(90deg, #2AABEE 0%, #6366f1 50%, #a855f7 100%);
     color: #fff;
-    padding: 7px 0;
-    font-size: 0.8rem;
+    padding: 6px 0;
+    font-size: 0.78rem;
 }
 
 .top-bar-inner {
@@ -91,9 +89,9 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* --- ۲. هدر شیشه‌ای --- */
+/* --- ۲. هدر شیشه‌ای (فشرده و بدون تداخل در لپ‌تاپ و موبایل) --- */
 .header {
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.88);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--tg-border);
@@ -113,33 +111,33 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
 .header-right {
     display: flex;
     align-items: center;
-    gap: 16px;
-    min-width: 0;
+    gap: 12px;
 }
 
 .logo-box img {
-    height: 38px !important;
+    height: 34px !important;
     width: auto !important;
-    max-width: 125px !important;
+    max-width: 105px !important;
     object-fit: contain;
     border-radius: 8px;
+    flex-shrink: 0;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 6px;
 }
 
 .nav-links a {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: #cbd5e1;
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 10px;
+    gap: 5px;
+    padding: 6px 9px;
+    border-radius: 9px;
     cursor: pointer;
     white-space: nowrap;
 }
@@ -158,7 +156,7 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
 .header-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
 }
 
@@ -166,13 +164,13 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     background: rgba(42, 171, 238, 0.15);
     border: 1px solid rgba(42, 171, 238, 0.4);
     color: #2AABEE;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.05rem;
+    font-size: 1rem;
     transition: 0.3s;
 }
 
@@ -187,14 +185,14 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     background: var(--tg-glass);
     border: 1px solid var(--tg-border);
     color: #fff;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 .cart-count {
@@ -203,10 +201,10 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     right: -5px;
     background: linear-gradient(135deg, #00f2fe, #2AABEE);
     color: #090d16;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 900;
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -217,28 +215,30 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     background: rgba(168, 85, 247, 0.2);
     color: #e9d5ff;
     border: 1px solid rgba(168, 85, 247, 0.4);
-    padding: 8px 12px;
-    border-radius: 10px;
-    font-size: 0.82rem;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 0.76rem;
     font-weight: 700;
     display: flex;
     align-items: center;
     gap: 5px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .btn-auth {
     background: linear-gradient(135deg, #2AABEE, #00c6ff);
     color: #fff;
     border: none;
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-size: 0.82rem;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 0.76rem;
     font-weight: 800;
     display: flex;
     align-items: center;
     gap: 5px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .mobile-toggle {
@@ -246,10 +246,10 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     background: var(--tg-glass);
     border: 1px solid var(--tg-border);
     color: #fff;
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    font-size: 1.1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 1.05rem;
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -786,10 +786,9 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
 }
 
 /* ===================================================
-   بهینه‌سازی کامل برای تبلت و موبایل
+   رفع کامل تداخل در لپ‌تاپ‌های متوسط، تبلت و موبایل
    =================================================== */
-@media (max-width: 980px) {
-    .features-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1120px) {
     .mobile-toggle { display: flex; align-items: center; justify-content: center; }
 
     .nav-links {
@@ -804,14 +803,18 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
         gap: 8px;
         border-bottom: 1px solid var(--tg-border);
         box-shadow: 0 18px 35px rgba(0, 0, 0, 0.75);
+        z-index: 1001;
     }
     .nav-links.show { display: flex; }
     .nav-links a {
         justify-content: flex-start;
-        padding: 11px 14px;
+        padding: 12px 14px;
         font-size: 0.92rem;
     }
+}
 
+@media (max-width: 950px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
     .ad-banner-box { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
 }
 
@@ -825,7 +828,6 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     .header-left { gap: 6px; }
     .logo-box img { height: 32px !important; max-width: 95px !important; }
 
-    /* تبدیل دکمه‌های هدر به آیکون‌های مرتب در گوشی */
     .btn-pro span, .btn-auth span { display: none; }
     .mobile-toggle, .telegram-icon-btn, .cart-btn, .btn-pro, .btn-auth {
         width: 36px;
@@ -841,5 +843,4 @@ a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
     .hero-inner p { font-size: 0.84rem; margin-bottom: 16px; }
 
     .search-bar { flex-direction: column; gap: 6px; padding: 6px; }
-    .search-bar input { padding: 9px 10px; text-align: center; font-size: 0.84rem; }
-    .search-bar b
+    .search-bar input { padding: 9px 10px; tex

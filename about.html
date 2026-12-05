@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درباره ما | نکسرا (Nexra)</title>
+    <!-- بارگذاری فونت وزیرمتن و آیکون‌های FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- اتصال به فایل استایل اصلی سایت (تم شیشه‌ای و نئونی) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ========================================== -->
+    <!-- یادداشت: استایل‌های اختصاصی صفحه درباره ما و دکمه تلگرام -->
+    <!-- ========================================== -->
+    <style>
+        .telegram-icon-btn {
+            background: rgba(42, 171, 238, 0.15);
+            border: 1px solid rgba(42, 171, 238, 0.4);
+            color: #2AABEE;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .telegram-icon-btn:hover {
+            background: #2AABEE;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(42, 171, 238, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .about-hero {
+            padding: 60px 0 35px;
+            text-align: center;
+        }
+
+        .about-hero-box {
+            max-width: 850px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(56, 189, 248, 0.4);
+            border-radius: 26px;
+            padding: 40px 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(42, 171, 238, 0.2);
+        }
+
+        .about-hero-box h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+
+        .about-hero-box h1 span {
+            background: linear-gradient(90deg, #00f2fe, #2AABEE, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-hero-box p {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-section {
+            padding: 25px 0 45px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 22px;
+            padding: 26px 22px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: #00f2fe;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(42, 171, 238, 0.35);
+        }
+
+        .glass-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(42, 171, 238, 0.15);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            color: #00f2fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+        }
+
+        .glass-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .glass-card p {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.85;
+        }
+
+        .stats-section {
+            padding: 20px 0 45px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 18px;
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #00f2fe;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .contact-cta {
+            padding: 15px 0 65px;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(42, 171, 238, 0.18), rgba(168, 85, 247, 0.2));
+            backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(42, 171, 238, 0.45);
+            border-radius: 24px;
+            padding: 36px 26px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+        }
+
+        .cta-box h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            margin-bottom: 24px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-tg-join {
+            background: linear-gradient(135deg, #2AABEE, #00f2fe);
+            color: #090d16;
+            font-weight: 900;
+            font-size: 0.95rem;
+            padding: 12px 26px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 22px rgba(42, 171, 238, 0.55);
+        }
+
+        .btn-tg-join:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 32px rgba(0, 242, 254, 0.85);
+        }
+
+        .btn-back-home {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 12px 24px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back-home:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #00f2fe;
+        }
+
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .about-hero { padding: 35px 0 20px; }
+            .about-hero-box { padding: 26px 16px; border-radius: 18px; }
+            .about-hero-box h1 { font-size: 1.4rem; }
+            .stat-number { font-size: 1.45rem; }
+            .cta-box { padding: 24px 16px; }
+            .cta-box h2 { font-size: 1.25rem; }
+            .btn-tg-join, .btn-back-home { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- یادداشت: هدر اصلی سایت با لینک بازگشت به صفحه اصلی -->
+    <!-- ========================================== -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="header-right">
+                <button class="mobile-toggle" id="mobileToggle" aria-label="منو">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <a href="index.html" class="logo-box">
+                    <img src="logo.png" alt="Nexra Logo" height="40">
+                </a>
+
+                <nav class="nav-links" id="navLinks">
+                    <a href="index.html"><i class="fas fa-home"></i> صفحه اصلی</a>
+                    <a href="index.html#products"><i class="fas fa-th-large"></i> محصولات</a>
+                    <a href="index.html#ads" class="ad-nav-link"><i class="fas fa-bullhorn"></i> تبلیغات ویژه</a>
+                    <a href="about.html" class="active"><i class="fas fa-info-circle"></i> درباره ما</a>
+                </nav>
+            </div>
+
+            <div class="header-left">
+                <a href="https://t.me/Nexrateam" target="_blank" class="telegram-icon-btn" title="کانال تلگرام نکسرا">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <a href="index.html" class="btn-auth">
+                    <i class="fas fa-store"></i>
+                    <span>ورود به فروشگاه</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- یادداشت: بخش معرفی اصلی صفحه درباره ما -->
+    <!-- ========================================== -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-box">
+                <span class="hero-tag"><i class="fas fa-users"></i> آشنایی با تیم نکسرا</span>
+                <h1>داستان شکل‌گیری <span>نکسرا (Nexra)</span></h1>
+                <p>
+                    نکسرا با هدف ساخت یک مرجع مدرن، سریع و مطمئن برای طراحان وب، برنامه‌نویسان و صاحبان کسب‌وکارهای آنلاین راه‌اندازی شد. ما در تیم نکسرا تلاش می‌کنیم بهترین قالب‌های HTML، قالب‌های وردپرس و افزونه‌های کاربردی را با بالاترین کیفیت، کدنویسی استاندارد و پشتیبانی واقعی در اختیار شما قرار دهیم.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- یادداشت: کارت‌های ارزش‌ها، ماموریت و تعهد ما -->
+    <!-- ========================================== -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="glass-card">
+                    <div class="glass-card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>ماموریت ما</h3>
+                    <p>
+                        کاهش زمان و هزینه طراحی وب‌سایت برای استارتاپ‌ها و توسعه‌دهندگان ایرانی با ارائه قالب‌های آماده، سبک و کاملاً سازگار با موبایل.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="glass-card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>تضمین کیفیت و امنیت</h3>
+                    <p>
+                        تمامی فایل‌ها، قالب‌ها و اسکریپت‌های منتشرشده در نکسرا پیش از انتشار بررسی و تست می‌شوند تا با خیال راحت در پروژه‌های خود استفاده کنید.
+                    </p>
+                </div>
+
+                <div class="glass-card">
+                    <div class="glass-card-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>همراهی و پشتیبانی</h3>
+                    <p>
+                        رابطه ما با کاربران پس از خرید تازه شروع می‌شود؛ تیم پشتیبانی نکسرا از طریق کانال و ارتباط مستقیم تلگرام پاسخگوی سوالات شماست.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- یادداشت: بخش آمار و افتخارات نکسرا -->
+    <!-- ========================================== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">+۱۵۰</div>
+                    <div class="stat-label">قالب و افزونه حرفه‌ای</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+۲,۵۰۰</div>
+                    <div class="stat-label">کاربر و مشتری همراه</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">۱۰۰٪</div>
+                    <div class="stat-label">طراحی ریسپانسیو و مدرن</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">۲۴/۷</div>
+                    <div class="stat-label">پشتیبانی و آپدیت مستمر</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- یادداشت: بخش ارتباط با ما و دکمه عضویت در کانال تلگرام -->
+    <!-- ========================================== -->
+    <section class="contact-cta">
+        <div class="container">
+            <div class="cta-box">
+                <h2>با تیم نکسرا در ارتباط باشید</h2>
+                <p>برای اطلاع از جدیدترین قالب‌ها، کدهای تخفیف ۵۰ درصدی و پشتیبانی سریع، عضو کانال تلگرام ما شوید.</p>
+                <div class="cta-buttons">
+                    <a href="https://t.me/Nexrateam" target="_blank" class="btn-tg-join">
+                        <i class="fab fa-telegram-plane"></i>
+                        <span>عضویت در کانال تلگرام نکسرا</span>
+                    </a>
+                    <a href="index.html" class="btn-back-home">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>بازگشت به صفحه اصلی</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- یادداشت: فوتر یا پابرقی سایت -->
+    <!-- ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>تمامی حقوق برای مارکت‌پلیس <strong>نکسرا (Nexra)</strong> محفوظ است © ۱۴۰۵</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- یادداشت: اسکریپت باز و بسته کردن منوی موبایل -->
+    <!-- ========================================== -->
+    <script>
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (mobileToggle && navLinks) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('show');
+            });
+        }
+    </script>
+</body>
+</html>

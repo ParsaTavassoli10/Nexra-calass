@@ -9,8 +9,30 @@
     <!-- بارگذاری فونت وزیرمتن و آیکون‌های FontAwesome -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <!-- لینک به فایل استایل CSS شیشه‌ای و نئونی -->
+    <!-- لینک به فایل استایل اصلی سایت -->
     <link rel="stylesheet" href="style.css">
+    <!-- استایل اختصاصی دکمه تلگرام هدر (برای اطمینان از نمایش درست) -->
+    <style>
+        .telegram-icon-btn {
+            background: rgba(42, 171, 238, 0.15);
+            border: 1px solid rgba(42, 171, 238, 0.4);
+            color: #2AABEE;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .telegram-icon-btn:hover {
+            background: #2AABEE;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(42, 171, 238, 0.7);
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
 
@@ -32,7 +54,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- یادداشت: هدر اصلی سایت (شامل لوگو، منو، دکمه تلگرام و دکمه‌های اکشن) -->
+    <!-- یادداشت: هدر اصلی سایت (لوگو، منو، لینک درباره ما، دکمه تلگرام و دکمه‌های اکشن) -->
     <!-- ========================================== -->
     <header class="header">
         <div class="container header-inner">
@@ -43,7 +65,7 @@
                 </button>
                 
                 <!-- لوگوی اصلی سایت Nexra -->
-                <a href="#" class="logo-box">
+                <a href="index.html" class="logo-box">
                     <img src="logo.png" alt="Nexra Logo" height="40">
                 </a>
 
@@ -54,11 +76,13 @@
                     <a data-nav-cat="html"><i class="fab fa-html5"></i> قالب HTML</a>
                     <a data-nav-cat="plugin"><i class="fas fa-plug"></i> افزونه و اسکریپت</a>
                     <a href="#ads" class="ad-nav-link"><i class="fas fa-bullhorn"></i> تبلیغات ویژه</a>
+                    <!-- لینک صفحه درباره ما -->
+                    <a href="about.html"><i class="fas fa-info-circle"></i> درباره ما</a>
                 </nav>
             </div>
 
             <div class="header-left">
-                <!-- یادداشت: لوگو و لینک کانال تلگرام درخواست شده -->
+                <!-- یادداشت: لوگو و لینک کانال تلگرام -->
                 <a href="https://t.me/Nexrateam" target="_blank" class="telegram-icon-btn" title="کانال تلگرام نکسرا">
                     <i class="fab fa-telegram-plane"></i>
                 </a>
@@ -243,7 +267,7 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- یادداشت: بخش تبلیغات پایین صفحه (معرفی سایت mramlaki.ir همراه با قاب پیش‌نمایش) -->
+    <!-- یادداشت: بخش تبلیغات پایین صفحه (معرفی سایت mramlaki.ir) -->
     <!-- ========================================== -->
     <section class="ads-section" id="ads">
         <div class="container">
@@ -257,7 +281,7 @@
                     <span class="ad-label"><i class="fas fa-star"></i> تبلیغات رسمی</span>
                     <h4>سامانه تخصصی املاک <span>مستر املاکی (MrAmlaki)</span></h4>
                     <p>
-                        مرجع هوشمند و تخصصی خرید، فروش، رهن و اجاره ملک. برای ورود مستقیم به سایت مستر املاکی روی دکمه سبز زیر یا روی تصویر صفحه سایت کلیک کنید:
+                        مرجع هوشمند و تخصصی خرید، فروش، رهن و اجاره ملک. برای ورود مستقیم به سایت مستر املاکی روی دکمه زیر یا روی تصویر صفحه سایت کلیک کنید:
                     </p>
                     <div class="ad-link-url">
                         <i class="fas fa-link"></i> https://mramlaki.ir/
@@ -278,10 +302,10 @@
                         <div class="preview-address">https://mramlaki.ir/</div>
                     </div>
                     <div class="preview-window">
+                        <!-- یادداشت: اگر عکس اختصاصی آپلود کردید، نام فایلش را جایگزین src زیر کنید -->
                         <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fmramlaki.ir%2F?w=900&h=600" 
                              alt="پیش‌نمایش صفحه سایت mramlaki.ir" 
                              onerror="this.src='header.png'">
-                        <iframe src="https://mramlaki.ir/" loading="lazy" title="نمای زنده سایت mramlaki.ir"></iframe>
                         <div class="click-layer">
                             <span><i class="fas fa-mouse-pointer"></i> کلیک کنید تا وارد صفحه mramlaki.ir شوید</span>
                         </div>
@@ -357,7 +381,7 @@
     </footer>
 
     <!-- ========================================== -->
-    <!-- یادداشت: کدهای جاوااسکریپت برای تعاملات سایت، سبد خرید و منو -->
+    <!-- یادداشت: کدهای کامل جاوااسکریپت برای تعاملات سایت، سبد خرید و منو -->
     <!-- ========================================== -->
     <script>
         const toFa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -398,19 +422,4 @@
         const navItems = document.querySelectorAll('[data-nav-cat]');
         const cards = document.querySelectorAll('.card');
 
-        function filterProducts(cat) {
-            cards.forEach(c => {
-                c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'block' : 'none';
-            });
-            filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-cat') === cat));
-            navItems.forEach(n => n.classList.toggle('active', n.getAttribute('data-nav-cat') === cat));
-        }
-
-        filterBtns.forEach(btn => btn.addEventListener('click', () => filterProducts(btn.getAttribute('data-cat'))));
-        navItems.forEach(item => item.addEventListener('click', () => {
-            filterProducts(item.getAttribute('data-nav-cat'));
-            if (navLinks) navLinks.classList.remove('show');
-            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
-        }));
-
-        // ۴. جستجوی 
+        function filt

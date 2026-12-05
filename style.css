@@ -1,6 +1,3 @@
-/* ==========================================
-   یادداشت ۱: متغیرهای رنگ شیشه‌ای و نئونی تلگرام
-   ========================================== */
 :root {
     --tg-bg: #0f172a;
     --tg-glass: rgba(30, 41, 59, 0.65);
@@ -14,31 +11,34 @@
     --text-muted: #94a3b8;
 }
 
-/* ==========================================
-   یادداشت ۲: تنظیمات پایه کل صفحه و فونت
-   ========================================== */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Vazirmatn', Tahoma, sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: hidden;
+}
 
 body {
     background-color: #090d16;
-    background-image: 
-        radial-gradient(circle at 15% 20%, rgba(42, 171, 238, 0.22) 0%, transparent 40%),
-        radial-gradient(circle at 85% 60%, rgba(168, 85, 247, 0.22) 0%, transparent 45%);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(42, 171, 238, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(168, 85, 247, 0.2) 0%, transparent 45%);
     background-attachment: fixed;
     color: var(--text-white);
     line-height: 1.7;
+    max-width: 100%;
     overflow-x: hidden;
 }
 
 img { max-width: 100%; display: block; }
-a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+a { text-decoration: none; color: inherit; transition: all 0.25s ease; }
 
 .container {
     width: 100%;
@@ -47,14 +47,12 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     padding: 0 16px;
 }
 
-/* ==========================================
-   یادداشت ۳: استایل نوار جشنواره تخفیف و تایمر بالا
-   ========================================== */
+/* --- ۱. نوار تخفیف بالا --- */
 .top-bar {
     background: linear-gradient(90deg, #2AABEE 0%, #6366f1 50%, #a855f7 100%);
     color: #fff;
-    padding: 6px 0;
-    font-size: 0.78rem;
+    padding: 7px 0;
+    font-size: 0.8rem;
 }
 
 .top-bar-inner {
@@ -62,8 +60,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
-    text-align: center;
+    gap: 8px;
 }
 
 .promo-badge {
@@ -73,7 +70,8 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     font-weight: 800;
     padding: 2px 10px;
     border-radius: 20px;
-    font-size: 0.7rem;
+    font-size: 0.72rem;
+    margin-left: 6px;
     border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
@@ -93,13 +91,11 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* ==========================================
-   یادداشت ۴: استایل هدر شیشه‌ای، منو و دکمه تلگرام
-   ========================================== */
+/* --- ۲. هدر شیشه‌ای --- */
 .header {
-    background: rgba(15, 23, 42, 0.82);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--tg-border);
     position: sticky;
     top: 0;
@@ -118,12 +114,13 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     display: flex;
     align-items: center;
     gap: 16px;
+    min-width: 0;
 }
 
 .logo-box img {
-    height: 36px !important;
+    height: 38px !important;
     width: auto !important;
-    max-width: 120px !important;
+    max-width: 125px !important;
     object-fit: contain;
     border-radius: 8px;
 }
@@ -131,7 +128,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .nav-links a {
@@ -144,6 +141,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     padding: 6px 12px;
     border-radius: 10px;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .nav-links a:hover, .nav-links a.active {
@@ -161,12 +159,12 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
 }
 
-/* استایل لوگوی تلگرام در بالای صفحه (لینک به کانال Nexrateam) */
 .telegram-icon-btn {
-    background: rgba(42, 171, 238, 0.18);
-    border: 1px solid rgba(42, 171, 238, 0.5);
+    background: rgba(42, 171, 238, 0.15);
+    border: 1px solid rgba(42, 171, 238, 0.4);
     color: #2AABEE;
     width: 38px;
     height: 38px;
@@ -174,16 +172,14 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
-    box-shadow: 0 0 12px rgba(42, 171, 238, 0.3);
-    transition: all 0.3s ease;
+    font-size: 1.05rem;
+    transition: 0.3s;
 }
 
 .telegram-icon-btn:hover {
     background: #2AABEE;
     color: #fff;
-    box-shadow: 0 0 20px rgba(42, 171, 238, 0.8);
-    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(42, 171, 238, 0.7);
 }
 
 .cart-btn {
@@ -221,9 +217,9 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     background: rgba(168, 85, 247, 0.2);
     color: #e9d5ff;
     border: 1px solid rgba(168, 85, 247, 0.4);
-    padding: 7px 12px;
+    padding: 8px 12px;
     border-radius: 10px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -235,9 +231,9 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     background: linear-gradient(135deg, #2AABEE, #00c6ff);
     color: #fff;
     border: none;
-    padding: 7px 14px;
+    padding: 8px 14px;
     border-radius: 10px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -255,11 +251,10 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     border-radius: 10px;
     font-size: 1.1rem;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
-/* ==========================================
-   یادداشت ۵: استایل بنر اصلی (Hero) و کادر جستجو
-   ========================================== */
+/* --- ۳. بخش بنر اصلی --- */
 .hero {
     position: relative;
     background-image: url('header.png');
@@ -286,7 +281,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 22px;
-    padding: 30px 20px;
+    padding: 34px 24px;
     text-align: center;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
 }
@@ -304,7 +299,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 }
 
 .hero-inner h1 {
-    font-size: 1.65rem;
+    font-size: 1.85rem;
     font-weight: 900;
     margin-bottom: 10px;
     color: #fff;
@@ -317,7 +312,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     -webkit-text-fill-color: transparent;
 }
 
-.hero-inner p { color: #cbd5e1; font-size: 0.88rem; margin-bottom: 22px; }
+.hero-inner p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 22px; }
 
 .search-bar {
     display: flex;
@@ -336,24 +331,24 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     outline: none;
     color: #fff;
     padding: 10px 12px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     width: 100%;
+    min-width: 0;
 }
 
-/* متن کم‌رنگ مثال‌ها داخل باکس سرچ */
 .search-bar input::placeholder {
-    color: rgba(148, 163, 184, 0.6);
-    font-size: 0.82rem;
+    color: rgba(148, 163, 184, 0.65);
+    font-size: 0.84rem;
 }
 
 .search-bar button {
     background: linear-gradient(135deg, #2AABEE, #00f2fe);
     color: #090d16;
     border: none;
-    padding: 10px 18px;
+    padding: 10px 20px;
     border-radius: 10px;
     font-weight: 900;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -372,21 +367,19 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 }
 
 .tag-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     color: #cbd5e1;
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: 16px;
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
 }
 
-/* ==========================================
-   یادداشت ۶: استایل نوار ویژگی‌ها و مزایای سایت
-   ========================================== */
+/* --- ۴. بخش ویژگی‌ها --- */
 .features {
-    padding: 25px 0;
-    background: rgba(15, 23, 42, 0.3);
+    padding: 28px 0;
+    background: rgba(15, 23, 42, 0.35);
     border-bottom: 1px solid var(--tg-border);
 }
 
@@ -401,17 +394,17 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     align-items: center;
     gap: 12px;
     background: var(--tg-glass);
-    padding: 12px;
+    padding: 14px;
     border-radius: 14px;
     border: 1px solid var(--tg-border);
 }
 
 .feature-box i {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     color: var(--tg-cyan);
     background: rgba(42, 171, 238, 0.12);
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 10px;
     display: flex;
     align-items: center;
@@ -419,13 +412,11 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     flex-shrink: 0;
 }
 
-.feature-box h4 { font-size: 0.85rem; margin-bottom: 1px; color: #fff; }
-.feature-box span { font-size: 0.7rem; color: var(--text-muted); }
+.feature-box h4 { font-size: 0.86rem; margin-bottom: 2px; color: #fff; }
+.feature-box span { font-size: 0.72rem; color: var(--text-muted); }
 
-/* ==========================================
-   یادداشت ۷: استایل کارت‌های محصولات و دکمه‌های فیلتر
-   ========================================== */
-.products { padding: 45px 0 20px; }
+/* --- ۵. بخش محصولات --- */
+.products { padding: 48px 0 24px; }
 
 .section-head {
     display: flex;
@@ -433,21 +424,25 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
-.section-head h2 { font-size: 1.35rem; font-weight: 900; color: #fff; }
+.section-head h2 { font-size: 1.4rem; font-weight: 900; color: #fff; }
 .section-head h2 span { color: var(--tg-cyan); }
 
-.filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
 .filter-btn {
     background: var(--tg-glass);
     border: 1px solid var(--tg-border);
     color: #cbd5e1;
-    padding: 6px 12px;
+    padding: 7px 14px;
     border-radius: 10px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
 }
@@ -467,7 +462,6 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .card {
     background: var(--tg-glass);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--tg-border);
     border-radius: 18px;
     overflow: hidden;
@@ -477,7 +471,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 
 .card-thumb {
     position: relative;
-    height: 165px;
+    height: 170px;
     overflow: hidden;
     border-bottom: 1px solid var(--tg-border);
 }
@@ -488,34 +482,35 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     position: absolute;
     top: 10px;
     right: 10px;
-    background: rgba(239, 68, 68, 0.85);
+    background: rgba(239, 68, 68, 0.88);
     color: #fff;
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 800;
     padding: 3px 10px;
     border-radius: 20px;
 }
-.card-badge.green { background: rgba(42, 171, 238, 0.85); }
-.card-badge.purple { background: rgba(168, 85, 247, 0.85); }
+.card-badge.green { background: rgba(42, 171, 238, 0.88); }
+.card-badge.purple { background: rgba(168, 85, 247, 0.88); }
 
 .card-body { padding: 16px; }
 
 .card-cat {
     display: flex;
     justify-content: space-between;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     color: #38bdf8;
     margin-bottom: 6px;
     font-weight: 700;
 }
 
 .card-cat .stars { color: #fbbf24; }
-.card-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 12px; line-height: 1.4; color: #fff; }
+.card-title { font-size: 0.98rem; font-weight: 800; margin-bottom: 12px; line-height: 1.5; color: #fff; }
 
 .card-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -527,21 +522,20 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     background: linear-gradient(135deg, #2AABEE, #6366f1);
     color: #fff;
     border: none;
-    padding: 7px 14px;
+    padding: 8px 16px;
     border-radius: 10px;
     font-weight: 800;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 5px;
+    white-space: nowrap;
 }
 
-/* ==========================================
-   یادداشت ۸: استایل بخش تبلیغاتی پایین صفحه (mramlaki.ir)
-   ========================================== */
+/* --- ۶. بخش تبلیغات پایین صفحه --- */
 .ads-section {
-    padding: 35px 0 50px;
+    padding: 35px 0 55px;
     margin-top: 20px;
 }
 
@@ -555,7 +549,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 }
 
 .ads-header h3 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     font-weight: 900;
     color: #fff;
     display: flex;
@@ -580,14 +574,13 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     gap: 24px;
     background: rgba(15, 23, 42, 0.75);
     backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
     border: 1.5px solid rgba(0, 242, 254, 0.4);
     border-radius: 22px;
-    padding: 22px;
+    padding: 24px;
     align-items: center;
 }
 
-.ad-info { display: flex; flex-direction: column; gap: 12px; }
+.ad-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
 .ad-label {
     display: inline-flex;
@@ -597,27 +590,29 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     color: var(--tg-cyan);
     border: 1px solid rgba(0, 242, 254, 0.35);
     font-weight: 800;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     padding: 3px 12px;
     border-radius: 20px;
     width: fit-content;
 }
 
-.ad-info h4 { font-size: 1.3rem; font-weight: 900; color: #fff; line-height: 1.4; }
+.ad-info h4 { font-size: 1.35rem; font-weight: 900; color: #fff; line-height: 1.4; }
 .ad-info h4 span { color: var(--tg-cyan); }
-.ad-info p { color: #cbd5e1; font-size: 0.88rem; line-height: 1.7; }
+.ad-info p { color: #cbd5e1; font-size: 0.9rem; line-height: 1.75; }
 
 .ad-link-url {
     direction: ltr;
     text-align: left;
-    background: rgba(9, 13, 22, 0.6);
+    background: rgba(9, 13, 22, 0.65);
     border: 1px solid var(--tg-border);
     padding: 6px 12px;
     border-radius: 10px;
     font-family: monospace;
     color: var(--tg-cyan);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 700;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     width: fit-content;
 }
 
@@ -629,7 +624,7 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     background: linear-gradient(135deg, #2AABEE, #00f2fe);
     color: #090d16;
     font-weight: 900;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     padding: 12px 22px;
     border-radius: 12px;
 }
@@ -668,22 +663,12 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 .preview-window {
     position: relative;
     width: 100%;
-    height: 220px;
+    height: 230px;
     background: #0f172a;
     overflow: hidden;
 }
 
 .preview-window img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.preview-window iframe {
-    position: absolute;
-    top: 0; left: 0;
-    width: 133.33%; height: 133.33%;
-    transform: scale(0.75);
-    transform-origin: top left;
-    border: none;
-    pointer-events: none;
-    background: #fff;
-}
 
 .click-layer {
     position: absolute;
@@ -697,27 +682,26 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 }
 
 .click-layer span {
-    background: rgba(42, 171, 238, 0.9);
+    background: rgba(42, 171, 238, 0.92);
     color: #fff;
     font-weight: 800;
     font-size: 0.78rem;
     padding: 6px 14px;
     border-radius: 16px;
+    text-align: center;
 }
 
-/* ==========================================
-   یادداشت ۹: استایل پنجره‌های پاپ‌آپ (مودال‌ها) و فوتر
-   ========================================== */
+/* --- ۷. مودال‌ها و فوتر --- */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(9, 13, 22, 0.8);
+    background: rgba(9, 13, 22, 0.82);
     backdrop-filter: blur(10px);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 2000;
-    padding: 16px;
+    padding: 14px;
 }
 
 .modal-overlay.active { display: flex; }
@@ -729,6 +713,8 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     color: #fff;
     width: 100%;
     max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
     border-radius: 20px;
     padding: 22px;
     position: relative;
@@ -737,14 +723,14 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
 
 .modal-close {
     position: absolute;
-    top: 15px; left: 15px;
+    top: 14px; left: 14px;
     background: rgba(255, 255, 255, 0.1);
     border: none; color: #fff;
-    width: 30px; height: 30px;
+    width: 32px; height: 32px;
     border-radius: 8px; cursor: pointer;
 }
 
-.modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 15px; color: var(--tg-cyan); }
+.modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 15px; color: var(--tg-cyan); padding-left: 36px; }
 
 .form-group { margin-bottom: 12px; }
 .form-group label { display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 5px; }
@@ -760,95 +746,100 @@ a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
     width: 100%;
     background: linear-gradient(135deg, #2AABEE, #00f2fe);
     color: #090d16; border: none;
-    padding: 11px; border-radius: 10px;
+    padding: 12px; border-radius: 10px;
     font-weight: 900; font-size: 0.9rem; cursor: pointer; margin-top: 6px;
 }
 
-.cart-items-list { max-height: 200px; overflow-y: auto; margin-bottom: 12px; }
+.cart-items-list { max-height: 210px; overflow-y: auto; margin-bottom: 12px; }
 
 .cart-item {
-    display: flex; justify-content: space-between; align-items: center;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
     background: rgba(9, 13, 22, 0.65);
     border: 1px solid var(--tg-border);
-    padding: 8px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.8rem;
+    padding: 9px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.82rem;
 }
 
 .cart-item-remove {
-    background: rgba(239, 68, 68, 0.2);
-    color: #f87171; border: none; padding: 3px 8px; border-radius: 6px; cursor: pointer; font-size: 0.7rem;
+    background: rgba(239, 68, 68, 0.22);
+    color: #f87171; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.74rem;
 }
 
 .cart-total {
     display: flex; justify-content: space-between; font-weight: 800; padding: 10px 0;
-    border-top: 1px solid var(--tg-border); color: var(--tg-cyan); font-size: 0.9rem;
+    border-top: 1px solid var(--tg-border); color: var(--tg-cyan); font-size: 0.92rem;
 }
 
 .toast {
-    position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 320px; margin: 0 auto;
+    position: fixed; bottom: 20px; left: 16px; right: 16px; max-width: 340px; margin: 0 auto;
     background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);
     border: 1px solid var(--tg-cyan); color: #fff;
-    padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 0.85rem;
+    padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 0.85rem;
     box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-    transform: translateY(100px); opacity: 0; transition: 0.3s; z-index: 3000; text-align: center;
+    transform: translateY(120px); opacity: 0; transition: 0.3s; z-index: 3000; text-align: center;
 }
 .toast.show { transform: translateY(0); opacity: 1; }
 
 .footer {
-    background: rgba(9, 13, 22, 0.9);
+    background: rgba(9, 13, 22, 0.92);
     border-top: 1px solid var(--tg-border);
-    color: var(--text-muted); padding: 30px 0 15px; text-align: center; font-size: 0.8rem;
+    color: var(--text-muted); padding: 28px 0 18px; text-align: center; font-size: 0.82rem;
 }
 
-/* ==========================================
-   یادداشت ۱۰: تنظیمات نمایش استاندارد در موبایل و تبلت
-   ========================================== */
-@media (max-width: 950px) {
+/* ===================================================
+   بهینه‌سازی کامل برای تبلت و موبایل
+   =================================================== */
+@media (max-width: 980px) {
     .features-grid { grid-template-columns: repeat(2, 1fr); }
     .mobile-toggle { display: flex; align-items: center; justify-content: center; }
-    
+
     .nav-links {
         display: none;
         position: absolute;
         top: 100%; right: 0; left: 0;
-        background: rgba(15, 23, 42, 0.96);
-        backdrop-filter: blur(20px);
+        background: rgba(12, 19, 36, 0.98);
+        backdrop-filter: blur(22px);
         flex-direction: column;
         align-items: stretch;
-        padding: 16px;
-        gap: 10px;
+        padding: 14px 16px;
+        gap: 8px;
         border-bottom: 1px solid var(--tg-border);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.75);
     }
     .nav-links.show { display: flex; }
-    .nav-links a { justify-content: flex-start; padding: 10px 14px; }
-    
-    .ad-banner-box { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+    .nav-links a {
+        justify-content: flex-start;
+        padding: 11px 14px;
+        font-size: 0.92rem;
+    }
+
+    .ad-banner-box { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
 }
 
 @media (max-width: 600px) {
     .container { padding: 0 12px; }
-    .top-bar-inner { justify-content: center; }
+    .top-bar { font-size: 0.74rem; padding: 6px 0; }
+    .top-bar-inner { justify-content: center; text-align: center; }
     .timer-box { display: none; }
-    
+
+    .header-right { gap: 10px; }
+    .header-left { gap: 6px; }
+    .logo-box img { height: 32px !important; max-width: 95px !important; }
+
+    /* تبدیل دکمه‌های هدر به آیکون‌های مرتب در گوشی */
     .btn-pro span, .btn-auth span { display: none; }
-    .btn-pro, .btn-auth { padding: 7px 10px; }
-    
-    .hero { padding: 40px 0; }
+    .mobile-toggle, .telegram-icon-btn, .cart-btn, .btn-pro, .btn-auth {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+        font-size: 0.92rem;
+    }
+
+    .hero { padding: 30px 0; }
     .hero-inner { padding: 22px 14px; border-radius: 18px; }
-    .hero-inner h1 { font-size: 1.35rem; }
-    
+    .hero-inner h1 { font-size: 1.32rem; }
+    .hero-inner p { font-size: 0.84rem; margin-bottom: 16px; }
+
     .search-bar { flex-direction: column; gap: 6px; padding: 6px; }
-    .search-bar input { padding: 8px 10px; text-align: center; }
-    .search-bar button { width: 100%; justify-content: center; padding: 10px; }
-    
-    .features-grid { grid-template-columns: 1fr; gap: 10px; }
-    .feature-box { padding: 10px; }
-    
-    .products-grid { grid-template-columns: 1fr; }
-    
-    .ad-info h4 { font-size: 1.15rem; }
-    .ad-btn-enter { width: 100%; }
-    .preview-window { height: 180px; }
-    
-    .modal-box { padding: 18px; margin: 10px; }
-}
+    .search-bar input { padding: 9px 10px; text-align: center; font-size: 0.84rem; }
+    .search-bar b

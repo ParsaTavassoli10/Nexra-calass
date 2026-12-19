@@ -5,122 +5,122 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- کد تایید گوگل سرچ کنسول -->
     <meta name="google-site-verification" content="dFzGUVmo0yI5R8T--u4_WBFX6Aohl-2hUeGXJs_r_hQ" />
-    <title>نکسرا (Nexra) | مارکت‌پلیس قالب HTML و وردپرس</title>
+    <title>نکسرا (Nexra) | جشنواره روز پدر و مارکت‌پلیس قالب</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=25">
+    <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 
-    <!-- نوار جشنواره بالا -->
+    <!-- نوار جشنواره روز پدر بالای صفحه -->
     <div class="top-bar">
         <div class="container top-bar-inner">
-            <div>
-                <span class="promo-badge">پیشنهاد ویژه</span>
-                <span>۵۰٪ تخفیف روی محبوب‌ترین قالب‌ها و افزونه‌های نکسرا!</span>
+            <div class="top-bar-text">
+                <i class="fas fa-gift" style="color:#fbbf24"></i>
+                <span>جشنواره ویژه روز پدر در نکسرا | <strong>۱۰٪ تخفیف</strong> روی تمامی محصولات</span>
             </div>
-            <div class="timer-box">
-                <span class="timer-unit" id="hours">۱۳</span> :
-                <span class="timer-unit" id="minutes">۳۵</span> :
-                <span class="timer-unit" id="seconds">۲۹</span>
+            <div class="top-bar-left">
+                <button type="button" class="top-code-btn" onclick="copyDiscountCode()" title="کلیک برای کپی کد تخفیف">
+                    کد تخفیف: <strong>FATHER</strong>
+                </button>
+                <div class="timer-box">
+                    <span class="timer-unit" id="hours">۱۳</span> :
+                    <span class="timer-unit" id="minutes">۳۵</span> :
+                    <span class="timer-unit" id="seconds">۲۹</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- هدر اصلی -->
+    <!-- هدر شیشه‌ای -->
     <header class="header">
-        <div class="container header-inner">
-            <div class="header-right">
-                <button type="button" class="mobile-toggle" onclick="toggleMenu()" aria-label="منو">
-                    <i class="fas fa-bars" id="menuIcon"></i>
-                </button>
+        <div class="container">
+            <div class="header-glass">
+                <div class="header-right">
+                    <button type="button" class="mobile-toggle" onclick="toggleMenu()" aria-label="منو">
+                        <i class="fas fa-bars" id="menuIcon"></i>
+                    </button>
 
-                <a href="#products" onclick="filterCat('all')" class="logo-box">
-                    <img src="logo.png" alt="Nexra">
-                </a>
+                    <a href="#products" onclick="filterCat('all')" class="logo-box">
+                        <img src="logo.png" alt="Nexra">
+                    </a>
 
-                <nav class="nav-links" id="navLinks">
-                    <a class="active" data-cat="all" onclick="filterCat('all', this)"><i class="fas fa-th-large"></i> همه</a>
-                    <a data-cat="wp" onclick="filterCat('wp', this)"><i class="fab fa-wordpress"></i> وردپرس</a>
-                    <a data-cat="html" onclick="filterCat('html', this)"><i class="fab fa-html5"></i> قالب HTML</a>
-                    <a data-cat="plugin" onclick="filterCat('plugin', this)"><i class="fas fa-plug"></i> افزونه</a>
-                    <a href="#ads" class="ad-link" onclick="closeMenu()"><i class="fas fa-bullhorn"></i> تبلیغات</a>
-                </nav>
+                    <nav class="nav-links" id="navLinks">
+                        <a class="active" data-cat="all" onclick="filterCat('all')"><i class="fas fa-th-large"></i> همه</a>
+                        <a data-cat="wp" onclick="filterCat('wp')"><i class="fab fa-wordpress"></i> وردپرس</a>
+                        <a data-cat="html" onclick="filterCat('html')"><i class="fab fa-html5"></i> قالب HTML</a>
+                        <a data-cat="plugin" onclick="filterCat('plugin')"><i class="fas fa-plug"></i> افزونه</a>
+                        <a href="#ads" class="ad-link" onclick="closeMenu()"><i class="fas fa-bullhorn"></i> تبلیغات</a>
+                    </nav>
 
-                <!-- دکمه درباره ما (همیشه نمایان در دسکتاپ و موبایل) -->
-                <button type="button" class="about-btn" onclick="openModal('aboutModal')">
-                    <i class="fas fa-info-circle"></i>
-                    <span>درباره ما</span>
-                </button>
-            </div>
+                    <button type="button" class="about-btn" onclick="openModal('aboutModal')">
+                        <i class="fas fa-info-circle"></i>
+                        <span>درباره ما</span>
+                    </button>
+                </div>
 
-            <div class="header-left">
-                <a href="https://t.me/Nexrateam" target="_blank" class="icon-btn tg-btn" title="کانال تلگرام نکسرا">
-                    <i class="fab fa-telegram-plane"></i>
-                </a>
-                <button type="button" class="icon-btn" onclick="openModal('cartModal')" title="سبد خرید">
-                    <i class="fas fa-shopping-bag"></i>
-                    <span class="badge-count" id="cartCount">۰</span>
-                </button>
-                <button type="button" class="pro-btn" onclick="openModal('proModal')" title="اشتراک پرو">
-                    <i class="fas fa-crown"></i>
-                    <span>اشتراک پرو</span>
-                </button>
-                <button type="button" class="auth-btn" onclick="openModal('authModal')" title="ورود و ثبت نام">
-                    <i class="far fa-user"></i>
-                    <span id="userLabel">ورود | ثبت نام</span>
-                </button>
+                <div class="header-left">
+                    <a href="https://t.me/Nexrateam" target="_blank" class="icon-btn tg-btn" title="کانال تلگرام نکسرا">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <button type="button" class="icon-btn" onclick="openModal('cartModal')" title="سبد خرید">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge-count" id="cartCount">۰</span>
+                    </button>
+                    <button type="button" class="pro-btn" onclick="openModal('proModal')" title="اشتراک پرو">
+                        <i class="fas fa-crown"></i>
+                        <span>اشتراک پرو</span>
+                    </button>
+                    <button type="button" class="auth-btn" onclick="openModal('authModal')" title="ورود و ثبت نام">
+                        <i class="far fa-user"></i>
+                        <span id="userLabel">ورود | ثبت نام</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- بخش بنر اصلی و جستجو -->
-    <section class="hero">
+    <!-- بخش اصلی: بنر روز پدر در کنار کارت شیشه‌ای تخفیف -->
+    <section class="promo-hero">
         <div class="container">
-            <div class="hero-inner">
-                <span class="hero-tag"><i class="fas fa-bolt"></i> مارکت‌پلیس هوشمند نکسرا</span>
-                <h1>نکسرا، راهکار سریع و <span>هوشمند</span> ساخت سایت</h1>
-                <p>بزرگترین مرجع تخصصی قالب وردپرس، قالب HTML و افزونه‌های اورجینال در ایران</p>
+            <div class="promo-grid">
+                <!-- ستون راست: عکس بنر روز پدر -->
+                <div class="promo-banner-img">
+                    <img src="father.jpg" alt="جشنواره تخفیف ویژه روز پدر نکسرا" onerror="this.src='header.png'">
+                </div>
 
-                <form class="search-bar" onsubmit="handleSearch(event)">
-                    <input type="text" id="searchInput" placeholder="جستجو کنید... مثلاً: قالب HTML، قالب وردپرس، افزونه، اسکریپت">
-                    <button type="submit"><i class="fas fa-search"></i> <span>جستجو</span></button>
-                </form>
+                <!-- ستون چپ: کارت شیشه‌ای تخفیف ویژه -->
+                <div class="promo-card">
+                    <span class="promo-pill"><i class="fas fa-crown"></i> جشنواره بزرگ روز پدر</span>
+                    <h1>تخفیف ویژه <span>روز پدر</span> در نکسرا</h1>
+                    <p>۱۰٪ تخفیف روی تمام قالب‌های وردپرس، HTML و افزونه‌های اورجینال</p>
 
-                <div class="popular-tags">
-                    <span>مثال‌های سریع:</span>
-                    <button type="button" class="tag-btn" onclick="quickSearch('HTML')">قالب HTML</button>
-                    <button type="button" class="tag-btn" onclick="quickSearch('فروشگاهی')">قالب فروشگاهی</button>
-                    <button type="button" class="tag-btn" onclick="quickSearch('هوش مصنوعی')">هوش مصنوعی</button>
-                    <button type="button" class="tag-btn" onclick="quickSearch('المنتور')">افزونه المنتور</button>
+                    <button type="button" class="code-box" onclick="copyDiscountCode()" title="برای کپی کلیک کنید">
+                        <span>کد تخفیف: <strong>FATHER</strong></span>
+                        <i class="far fa-copy"></i>
+                    </button>
+
+                    <div class="promo-actions">
+                        <a href="#products" class="btn-primary-glow">
+                            <span>مشاهده محصولات تخفیف‌دار</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <button type="button" class="btn-outline-glass" onclick="copyDiscountCode()">
+                            دریافت تخفیف ویژه
+                        </button>
+                    </div>
+
+                    <div class="promo-trust">
+                        <span><i class="fas fa-shield-alt"></i> ضمانت اورجینال</span>
+                        <span><i class="fas fa-sync"></i> آپدیت رایگان</span>
+                        <span><i class="fas fa-headset"></i> پشتیبانی ۲۴ ساعته</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- بخش ویژگی‌ها -->
-    <section class="features">
-        <div class="container features-grid">
-            <div class="feature-box">
-                <i class="fas fa-shield-alt"></i>
-                <div><h4>ضمانت اورجینال بودن</h4><span>تست شده و بدون کد مخرب</span></div>
-            </div>
-            <div class="feature-box">
-                <i class="fas fa-sync"></i>
-                <div><h4>آپدیت همیشگی و رایگان</h4><span>دسترسی آنی به نسخه‌های جدید</span></div>
-            </div>
-            <div class="feature-box">
-                <i class="fas fa-headset"></i>
-                <div><h4>پشتیبانی سریع ۲۴ ساعته</h4><span>پاسخگویی تخصصی به سوالات</span></div>
-            </div>
-            <div class="feature-box">
-                <i class="fas fa-mobile-alt"></i>
-                <div><h4>کاملاً ریسپانسیو</h4><span>سازگار با انواع موبایل و تبلت</span></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- بخش محصولات -->
+    <!-- بخش محصولات + جستجو -->
     <section class="products" id="products">
         <div class="container">
             <div class="section-head">
@@ -132,6 +132,12 @@
                     <button type="button" class="filter-btn" data-cat="plugin" onclick="filterCat('plugin')">افزونه و اسکریپت</button>
                 </div>
             </div>
+
+            <!-- نوار جستجوی سریع محصولات -->
+            <form class="search-bar" onsubmit="handleSearch(event)">
+                <input type="text" id="searchInput" placeholder="جستجو بین قالب‌ها و افزونه‌ها... (مثلاً: HTML، فروشگاهی، المنتور)">
+                <button type="submit"><i class="fas fa-search"></i> <span>جستجو</span></button>
+            </form>
 
             <div class="products-grid">
                 <div class="card" data-cat="wp" data-title="قالب فروشگاهی نکس شاپ وردپرس المنتور">
@@ -182,7 +188,7 @@
         </div>
     </section>
 
-    <!-- بخش تبلیغات پایین صفحه -->
+    <!-- بخش تبلیغات پایین صفحه (mramlaki.ir) -->
     <section class="ads-section" id="ads">
         <div class="container">
             <div class="ads-header">
@@ -249,12 +255,16 @@
         </div>
     </div>
 
-    <!-- پنجره سبد خرید -->
+    <!-- پنجره سبد خرید با قابلیت اعمال کد تخفیف FATHER -->
     <div class="modal-overlay" id="cartModal" onclick="overlayClose(event, 'cartModal')">
         <div class="modal-box">
             <button type="button" class="modal-close" onclick="closeModal('cartModal')"><i class="fas fa-times"></i></button>
             <h3 class="modal-title"><i class="fas fa-shopping-bag"></i> سبد خرید شما</h3>
             <div class="cart-items-list" id="cartItemsList"></div>
+            <div class="coupon-row">
+                <input type="text" id="couponInput" placeholder="کد تخفیف (مثلاً FATHER)">
+                <button type="button" onclick="applyCoupon()">اعمال</button>
+            </div>
             <div class="cart-total"><span>مبلغ قابل پرداخت:</span><span id="cartTotalPrice">۰ تومان</span></div>
             <button type="button" class="modal-submit" onclick="checkoutCart()">پرداخت و دانلود آنی</button>
         </div>
@@ -288,13 +298,22 @@
 
     <script>
         function toFa(n) { return String(n).replace(/\d/g, function(d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
-        function formatPrice(n) { return toFa(Number(n).toLocaleString()) + ' تومان'; }
+        function formatPrice(n) { return toFa(Math.round(Number(n)).toLocaleString()) + ' تومان'; }
 
         function showToast(msg) {
             var t = document.getElementById('toastMsg');
             t.textContent = msg;
             t.classList.add('show');
-            setTimeout(function() { t.classList.remove('show'); }, 2400);
+            setTimeout(function() { t.classList.remove('show'); }, 2600);
+        }
+
+        function copyDiscountCode() {
+            if (navigator.clipboard) navigator.clipboard.writeText('FATHER').catch(function(){});
+            var inp = document.getElementById('couponInput');
+            if (inp) inp.value = 'FATHER';
+            discountActive = true;
+            renderCart();
+            showToast('کد تخفیف ۱۰٪ (FATHER) کپی و فعال شد! 🎉');
         }
 
         function openModal(id) { document.getElementById(id).classList.add('active'); }
@@ -336,19 +355,29 @@
             closeMenu();
         }
 
-        function handleSearch(e) { e.preventDefault(); quickSearch(document.getElementById('searchInput').value); }
-        function quickSearch(word) {
-            document.getElementById('searchInput').value = word;
-            var q = word.trim().toLowerCase();
+        function handleSearch(e) {
+            e.preventDefault();
+            var q = document.getElementById('searchInput').value.trim().toLowerCase();
             document.querySelectorAll('.card').forEach(function(c) {
                 c.style.display = c.getAttribute('data-title').toLowerCase().indexOf(q) !== -1 ? 'block' : 'none';
             });
-            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // سبد خرید
+        // سبد خرید و کد تخفیف
         var cart = [];
+        var discountActive = false;
         try { cart = JSON.parse(localStorage.getItem('nexra_cart') || '[]'); } catch (e) {}
+
+        function applyCoupon() {
+            var code = document.getElementById('couponInput').value.trim().toUpperCase();
+            if (code === 'FATHER') {
+                discountActive = true;
+                renderCart();
+                showToast('تخفیف ۱۰٪ روز پدر اعمال شد! 🎁');
+            } else {
+                showToast('کد تخفیف نامعتبر است! کد صحیح: FATHER');
+            }
+        }
 
         function renderCart() {
             try { localStorage.setItem('nexra_cart', JSON.stringify(cart)); } catch (e) {}
@@ -366,7 +395,8 @@
                 html += '<div class="cart-item"><div><strong>' + cart[i].name + '</strong><div style="color:#00f2fe; font-size:0.78rem;">' + formatPrice(cart[i].price) + '</div></div><button type="button" class="cart-item-remove" onclick="remCart(' + i + ')">حذف</button></div>';
             }
             list.innerHTML = html;
-            totalEl.textContent = formatPrice(total);
+            if (discountActive) total = total * 0.9;
+            totalEl.textContent = formatPrice(total) + (discountActive ? ' (۱۰٪ تخفیف)' : '');
         }
 
         function addCart(name, price) { cart.push({ name: name, price: Number(price) }); renderCart(); showToast('به سبد خرید اضافه شد! 🛒'); }
@@ -374,7 +404,7 @@
         function remCart(i) { cart.splice(i, 1); renderCart(); }
         function checkoutCart() {
             if (!cart.length) return showToast('ابتدا محصولی اضافه کنید!');
-            cart = []; renderCart(); closeModal('cartModal'); showToast('سفارش شما ثبت شد! 🎉');
+            cart = []; discountActive = false; renderCart(); closeModal('cartModal'); showToast('سفارش شما با موفقیت ثبت شد! 🎉');
         }
         function submitAuth(e) {
             e.preventDefault();

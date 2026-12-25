@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- کد تایید گوگل سرچ کنسول -->
     <meta name="google-site-verification" content="dFzGUVmo0yI5R8T--u4_WBFX6Aohl-2hUeGXJs_r_hQ" />
-    <title>نکسرا (Nexra) | جشنواره روز پدر و مارکت‌پلیس قالب</title>
+    <title>نکسرا (Nexra) | جشنواره روز پدر، شب یلدا و مارکت‌پلیس قالب</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 
-    <!-- نوار جشنواره روز پدر بالای صفحه -->
+    <!-- نوار جشنواره بالای صفحه -->
     <div class="top-bar">
         <div class="container top-bar-inner">
             <div class="top-bar-text">
@@ -20,6 +20,10 @@
                 <span>جشنواره ویژه روز پدر در نکسرا | <strong>۱۰٪ تخفیف</strong> روی تمامی محصولات</span>
             </div>
             <div class="top-bar-left">
+                <!-- دکمه کوچک شب یلدا -->
+                <button type="button" class="yalda-top-btn" onclick="openModal('yaldaModal')">
+                    🍉 شب یلدا
+                </button>
                 <button type="button" class="top-code-btn" onclick="copyDiscountCode()" title="کلیک برای کپی کد تخفیف">
                     کد تخفیف: <strong>FATHER</strong>
                 </button>
@@ -222,6 +226,23 @@
         </div>
     </section>
 
+    <!-- پنجره ویژه شب یلدا -->
+    <div class="modal-overlay" id="yaldaModal" onclick="overlayClose(event, 'yaldaModal')">
+        <div class="modal-box yalda-box">
+            <button type="button" class="modal-close" onclick="closeModal('yaldaModal')"><i class="fas fa-times"></i></button>
+            <h3 class="modal-title" style="color:#fb7185"><i class="fas fa-gift"></i> هدیه ویژه شب یلدا</h3>
+            <div class="yalda-img-wrap">
+                <img src="yalda.png" alt="جشنواره شب یلدا نکسرا" onerror="this.src='header.png'">
+            </div>
+            <p class="yalda-offer-text">
+                🍉 به مناسبت شب یلدا، با <strong>هر خرید یک قالب رایگان</strong> هدیه بگیرید!
+            </p>
+            <a href="#products" class="modal-submit yalda-cta" onclick="closeModal('yaldaModal')">
+                مشاهده قالب‌ها و خرید
+            </a>
+        </div>
+    </div>
+
     <!-- پنجره درباره ما -->
     <div class="modal-overlay" id="aboutModal" onclick="overlayClose(event, 'aboutModal')">
         <div class="modal-box about-box">
@@ -289,6 +310,7 @@
             <div class="footer-links">
                 <a href="#products" onclick="filterCat('all')">صفحه اصلی</a>
                 <a href="#products">محصولات</a>
+                <button type="button" onclick="openModal('yaldaModal')">جشنواره شب یلدا</button>
                 <button type="button" onclick="openModal('aboutModal')">درباره ما</button>
                 <a href="https://t.me/Nexrateam" target="_blank">کانال تلگرام</a>
             </div>

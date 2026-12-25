@@ -36,7 +36,25 @@ a { text-decoration: none; color: inherit; transition: 0.25s; }
 }
 .top-bar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .top-bar-text { display: flex; align-items: center; gap: 7px; }
-.top-bar-left { display: flex; align-items: center; gap: 10px; }
+.top-bar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.yalda-top-btn {
+    background: linear-gradient(135deg, #e11d48, #ec4899);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 3px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(225, 29, 72, 0.6);
+    transition: 0.25s;
+}
+.yalda-top-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 18px rgba(236, 72, 153, 0.85);
+}
+
 .top-code-btn {
     background: rgba(15, 23, 42, 0.7);
     border: 1px solid rgba(56, 189, 248, 0.45);
@@ -50,7 +68,7 @@ a { text-decoration: none; color: inherit; transition: 0.25s; }
 .timer-box { display: flex; align-items: center; gap: 4px; direction: ltr; }
 .timer-unit { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.16); padding: 2px 8px; border-radius: 7px; font-weight: 800; font-size: 0.8rem; }
 
-/* ۲. هدر شیشه‌ای کپسولی (دقیقاً شبیه پیش‌نمایش) */
+/* ۲. هدر شیشه‌ای کپسولی */
 .header { position: sticky; top: 0; z-index: 1000; padding: 14px 0 6px; }
 .header-glass {
     background: rgba(18, 25, 45, 0.82);
@@ -264,11 +282,18 @@ a { text-decoration: none; color: inherit; transition: 0.25s; }
 .click-layer { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(8,12,22,0.92) 100%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12px; }
 .click-layer span { background: rgba(42,171,238,0.92); color: #fff; font-weight: 800; font-size: 0.78rem; padding: 6px 14px; border-radius: 16px; }
 
-/* ۶. مودال‌ها، کوپن و فوتر */
+/* ۶. مودال‌ها، پنجره شب یلدا، کوپن و فوتر */
 .modal-overlay { position: fixed; inset: 0; background: rgba(8,12,22,0.84); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; z-index: 2500; padding: 14px; }
 .modal-overlay.active { display: flex; }
 .modal-box { background: var(--tg-glass-strong); border: 1px solid rgba(56,189,248,0.45); width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto; border-radius: 22px; padding: 24px; position: relative; }
 .modal-box.about-box { max-width: 620px; }
+.modal-box.yalda-box { max-width: 540px; border-color: rgba(244, 63, 94, 0.55); text-align: center; }
+.yalda-img-wrap { border-radius: 14px; overflow: hidden; border: 1px solid rgba(244, 63, 94, 0.4); margin-bottom: 14px; }
+.yalda-img-wrap img { width: 100%; height: auto; display: block; }
+.yalda-offer-text { font-size: 0.98rem; color: #fff; background: rgba(225, 29, 72, 0.16); border: 1px solid rgba(244, 63, 94, 0.4); padding: 12px 14px; border-radius: 12px; margin-bottom: 12px; }
+.yalda-offer-text strong { color: #fb7185; }
+.yalda-cta { background: linear-gradient(135deg, #e11d48, #ec4899) !important; color: #fff !important; }
+
 .modal-close { position: absolute; top: 14px; left: 14px; background: rgba(255,255,255,0.12); border: none; color: #fff; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; }
 .modal-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; color: var(--tg-cyan); padding-left: 36px; }
 .about-text { font-size: 0.9rem; color: #cbd5e1; line-height: 1.85; }
@@ -314,6 +339,7 @@ a { text-decoration: none; color: inherit; transition: 0.25s; }
 @media (max-width: 600px) {
     .container { padding: 0 10px; }
     .top-bar-inner { justify-content: center; text-align: center; }
+    .top-bar-left { justify-content: center; }
     .timer-box { display: none; }
     .header-glass { padding: 8px 10px; border-radius: 13px; }
     .header-right { gap: 6px; }
